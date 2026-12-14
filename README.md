@@ -248,7 +248,6 @@ This work builds on established public research implementations. Retain upstream
 - HoVer-Net: Graham et al., *HoVer-Net: Simultaneous segmentation and classification of nuclei in multi-tissue histology images*, Medical Image Analysis (2019). [Code](https://github.com/vqdang/hover_net)
 - Swin Transformer: Liu et al., *Swin Transformer: Hierarchical Vision Transformer using Shifted Windows*, ICCV (2021). [Code](https://github.com/microsoft/Swin-Transformer)
 - ITBCC: Lugli et al., *Recommendations for reporting tumor budding in colorectal cancer based on the International Tumor Budding Consensus Conference (ITBCC) 2016*, Modern Pathology (2017). [Paper](https://doi.org/10.1038/modpathol.2017.46)
-- DETR and Deformable DETR: [DETR](https://github.com/facebookresearch/detr) · [Deformable DETR](https://github.com/fundamentalvision/Deformable-DETR) (retained exploratory baselines).
 
 ## Author and license
 
