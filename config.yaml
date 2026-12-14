@@ -1,0 +1,116 @@
+# Paths are relative to this file. Front/SCAN settings reconstructed from code defaults;
+# original front experiment configuration was not included in the source archive.
+paths:
+  svs_root: data/wsi
+  patch_root: data/patches
+  feature_root: results/uni_features
+  output_root: results
+  uni_assets_root: weights
+
+tiling:
+  patch_size: 512
+  stride: 512
+  saturation_threshold: 20
+  value_threshold: 220
+  min_tissue_ratio: 0.1
+  verify_existing: false
+features:
+  encoder: uni
+  img_resize: 224
+  center_crop: true
+  batch_size: 64
+  num_workers: 4
+  device: cuda
+clustering:
+  method: scan
+  num_clusters: 2
+  seed: 42
+  device: cuda
+  training:
+    batch_size: 1024
+    epochs: 50
+    lr: 0.001
+    weight_decay: 0.0001
+  scan:
+    knn_k: 20
+    entropy_weight: 5.0
+    kmeans_warm_start: true
+    selflabel_epochs: 0
+    confidence_threshold: 0.9
+semantic:
+  tumor_cluster: null  # inspect cluster maps before assigning 0 or 1
+visualization:
+  plot_umap: true
+  plot_tsne: false
+  plot_spatial: true
+  plot_confidence: true
+  max_points: 15000
+  tsne_max_points: 5000
+  max_slides: 50
+  point_size: 8
+front:
+  front_um: 500
+  min_tumor_component_patches: 1
+  dpi: 300
+  copy_patches: true
+  collect_only_tb: false
+  annotation_root: tb_bbox_annotation
+det:
+  front_csv: results/scan/invasive_front_refined_500um/invasive_front_patches.csv
+  patch_root: data/patches
+  annotation_root: tb_bbox_annotation
+  dataset_root: data/tb_det_dataset
+  split_csv: data/tb_det_dataset/splits.csv
+  seed: 42
+  train_frac: 0.8
+  val_frac: 0.1
+  patch_size: 512
+  gt_assignment: center
+  gt_min_frac: 0.5
+  uni_ckpt: weights/uni/pytorch_model.bin
+
+data:
+  records_csv: data/tb_det_dataset/records.csv
+  patch_root: data/patches
+  feature_dir: runs/features
+  bd_xlsx: null  # optional private workbook
+  sub_size: 256
+  stride: 128
+  region_max: 128
+  dilate_radius: 24
+  source_feature_dir: runs/nuclei
+model:
+  backbone: swin_large_patch4_window7_224
+  uni_backbone: vit_large_patch16_224
+  uni_ckpt: weights/uni/pytorch_model.bin
+  in_channels: 4
+  img_size: 128
+  hidden_dim: 256
+  # Original Swin-L ImageNet-22K initialization is not in the linked HF repo.
+  swin_ckpt: weights/swin_large_patch4_window7_224_22k.pth
+  checkpoint: null  # defaults to runs/best_checkpoint.pth; set for external inference
+hovernet:
+  root: hover_net-master
+  weights: weights/hovernet_fast_pannuke_type_tf2pytorch.tar
+  tumor_type: 1
+train:
+  epochs: 3
+  lr: 0.0001
+  batch_size: 64
+  pos_weight: 10
+  supcon_temperature: 0.1
+  supcon_weight: 0.5
+  seed: 42
+  accum: 8
+  lr_backbone: 0.00002
+  lr_head: 0.0001
+out:
+  root: runs
+eval:
+  strategy: spatial
+  spatial_radius: 40
+  region:
+    sigma: 20.0
+    threshold: 0.5
+    min_size: 3
+    iou_threshold: 0.1
